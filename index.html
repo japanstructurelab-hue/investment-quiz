@@ -363,7 +363,12 @@ function showResult(){
 
 function shareResult(){
   const qs = THEMES[currentTheme].questions;
-  const t = '【投資用語マスター】' + THEMES[currentTheme].name + '\n正解率 ' + Math.round(score/qs.length*100) + '%（' + score + '/' + qs.length + '問）\n\n#JapanStructureLab #投資用語マスター\nhttps://bespoke-frangipane-872317.netlify.app';
+  const p = score / qs.length;
+  let comment;
+  if(p >= 0.9) comment = '完全制覇！🏆';
+  else if(p >= 0.6) comment = '合格ライン突破！';
+  else comment = '次こそ全問正解へ💪';
+  const t = '【投資用語マスター】' + THEMES[currentTheme].name + '\n正解率 ' + Math.round(p*100) + '%（' + score + '/' + qs.length + '問）' + comment + '\n\n#JapanStructureLab #投資用語マスター\nhttps://japanstructurelab-hue.github.io/investment-quiz/';
   window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t), '_blank');
 }
 

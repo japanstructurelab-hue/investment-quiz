@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投資用語マスター | Japan Structure Lab</title>
+<meta name="description" content="4択クイズで投資用語を体系的に学べる無料アプリ。基本バリュー指標・財務分析・市場構造・構造学級の全4テーマ40問。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://japanstructurelab-hue.github.io/investment-quiz/">
+<meta property="og:title" content="投資用語マスター | Japan Structure Lab">
+<meta property="og:description" content="4択クイズで投資用語を体系的に学べる無料アプリ。全4テーマ40問。">
+<meta property="og:image" content="https://japanstructurelab-hue.github.io/investment-quiz/ogp_quiz.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@StructureLabJP">
+<meta name="twitter:title" content="投資用語マスター | Japan Structure Lab">
+<meta name="twitter:description" content="4択クイズで投資用語を体系的に学べる無料アプリ。全4テーマ40問。">
+<meta name="twitter:image" content="https://japanstructurelab-hue.github.io/investment-quiz/ogp_quiz.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;display:flex;justify-content:center;padding:20px;min-height:100vh;font-family:sans-serif}
+#app{background:#1a1a1a;border-radius:12px;overflow:hidden;color:#fff;width:100%;max-width:600px}
+.header{background:#111;border-bottom:1px solid #c9a84c33;padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:11px;color:#c9a84c;letter-spacing:2px;font-weight:500}
+.progress-bar{height:3px;background:#333}
+.progress-fill{height:100%;background:#c9a84c;transition:width 0.4s ease}
+.screen{padding:16px;display:none}
+.screen.active{display:block}
+.home-hero{text-align:center;padding:20px 0 16px}
+.home-title{font-size:22px;font-weight:500;color:#fff}
+.home-title span{color:#c9a84c}
+.home-sub{font-size:13px;color:#888;margin-top:6px}
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.theme-card{background:#242424;border:0.5px solid #444;border-radius:10px;padding:12px;cursor:pointer;transition:border-color 0.2s}
+.theme-card:hover{border-color:#c9a84c}
+.theme-card.locked{opacity:0.4;cursor:not-allowed}
+.theme-card.locked:hover{border-color:#444}
+.theme-icon{font-size:18px;margin-bottom:6px}
+.theme-name{font-size:13px;font-weight:500;color:#fff}
+.theme-count{font-size:11px;color:#666;margin-top:2px}
+.theme-badge{font-size:10px;background:#c9a84c22;color:#c9a84c;border:0.5px solid #c9a84c44;border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}
+.theme-locked-badge{font-size:10px;color:#555;border:0.5px solid #444;border-radius:4px;padding:2px 6px;display:inline-block;margin-top:4px}
+.storage-note{font-size:11px;color:#555;text-align:center;margin-top:12px;padding:8px;background:#1f1f1f;border-radius:8px}
+.q-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.q-num{font-size:12px;color:#888}
+.q-theme-tag{font-size:10px;color:#c9a84c;background:#c9a84c18;border:0.5px solid #c9a84c44;padding:2px 7px;border-radius:4px}
+.question{font-size:16px;font-weight:500;line-height:1.4;color:#fff;margin-bottom:5px}
+.q-hint{font-size:12px;color:#666;margin-bottom:12px}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{background:#242424;border:0.5px solid #444;border-radius:8px;padding:11px 14px;cursor:pointer;font-size:13px;color:#bbb;line-height:1.4;user-select:none}
+.choice:hover{border-color:#888;color:#fff}
+.choice.correct{border-color:#4caf50;background:#1a2e1a;color:#81c784}
+.choice.wrong{border-color:#f44336;background:#2e1a1a;color:#e57373}
+.choice.locked{cursor:not-allowed}
+.choice.locked:not(.correct):not(.wrong){color:#555;border-color:#333}
+.explanation-area{margin-top:10px}
+.exp-summary{background:#242424;border-left:3px solid #c9a84c;border-radius:0 6px 6px 0;padding:10px 12px;font-size:13px;color:#ddd;line-height:1.5}
+.exp-summary strong{color:#c9a84c}
+.exp-toggle{display:block;width:100%;margin-top:8px;padding:8px 12px;background:#1e1a0e;border:0.5px solid #c9a84c55;border-radius:6px;color:#c9a84c;font-size:12px;cursor:pointer;text-align:center;user-select:none}
+.exp-toggle:hover{background:#2a2210;border-color:#c9a84c}
+.exp-detail{font-size:13px;color:#ccc;line-height:1.7;margin-top:8px;padding:10px 12px;background:#1f1f1f;border-radius:6px;display:none}
+.exp-detail.open{display:block}
+.affiliate-hint{font-size:11px;color:#aaa;margin-top:8px;padding:8px 10px;background:#1f1a10;border:0.5px solid #c9a84c22;border-radius:6px}
+.affiliate-hint a{color:#c9a84c;text-decoration:none}
+.next-btn{width:100%;margin-top:10px;background:#c9a84c;color:#111;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:500;cursor:pointer;text-align:center}
+.next-btn:hover{background:#e8c96a}
+.result-hero{text-align:center;padding:16px 0}
+.score-ring{width:80px;height:80px;border-radius:50%;border:3px solid #c9a84c;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 12px}
+.score-num{font-size:22px;font-weight:500;color:#c9a84c}
+.score-label{font-size:10px;color:#666}
+.rank-badge{display:inline-block;font-size:12px;padding:3px 8px;border-radius:4px;margin-bottom:8px}
+.good{background:#4caf5018;color:#81c784;border:0.5px solid #4caf5044}
+.avg{background:#ff980018;color:#ffb74d;border:0.5px solid #ff980044}
+.low{background:#f4433618;color:#e57373;border:0.5px solid #f4433644}
+.result-msg{font-size:15px;font-weight:500;color:#fff;margin-bottom:4px}
+.result-sub{font-size:12px;color:#aaa}
+.learned-list{text-align:left;margin-top:12px}
+.learned-item{border-radius:8px;padding:10px 12px;margin-bottom:6px;font-size:12px;border:0.5px solid #333}
+.learned-item.ok{background:#1a2e1a;border-color:#4caf5033}
+.learned-item.ng{background:#2e1a1a;border-color:#f4433633}
+.learned-item-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.learned-mark{font-size:13px;flex-shrink:0}
+.learned-word{font-weight:500;font-size:13px;flex:1}
+.learned-item.ok .learned-word{color:#81c784}
+.learned-item.ng .learned-word{color:#e57373}
+.learned-answer{font-size:11px;color:#888;margin-bottom:2px}
+.learned-answer span{color:#c9a84c}
+.learned-desc{color:#bbb;line-height:1.4;font-size:12px}
+.share-btn{width:100%;background:transparent;border:0.5px solid #c9a84c;color:#c9a84c;border-radius:8px;padding:11px;font-size:13px;cursor:pointer;margin-top:12px;text-align:center}
+.share-btn:hover{background:#c9a84c18}
+.home-btn{width:100%;background:#242424;border:0.5px solid #444;color:#aaa;border-radius:8px;padding:11px;font-size:13px;cursor:pointer;margin-top:8px;text-align:center}
+.home-btn:hover{color:#fff;border-color:#666}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <span class="brand">JAPAN STRUCTURE LAB</span>
+    <span style="font-size:11px;color:#555">投資用語マスター</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+  <div class="screen active" id="home-screen">
+    <div class="home-hero">
+      <div class="home-title">投資用語を<span>体系的に</span>学ぶ</div>
+      <div class="home-sub">4択クイズで本質から理解する</div>
+    </div>
+    <div class="theme-grid">
+      <div class="theme-card" onclick="startQuiz('basic')">
+        <div class="theme-icon">📊</div>
+        <div class="theme-name">基本バリュー指標</div>
+        <div class="theme-count">10問</div>
+        <span class="theme-badge">入門</span>
+      </div>
+      <div class="theme-card" onclick="startQuiz('financial')">
+        <div class="theme-icon">📈</div>
+        <div class="theme-name">財務分析</div>
+        <div class="theme-count">10問</div>
+        <span class="theme-badge">初級</span>
+      </div>
+      <div class="theme-card" onclick="startQuiz('market')">
+        <div class="theme-icon">🌐</div>
+        <div class="theme-name">市場構造</div>
+        <div class="theme-count">10問</div>
+        <span class="theme-badge">中級</span>
+      </div>
+      <div class="theme-card" onclick="startQuiz('structural')">
+        <div class="theme-icon">⚡</div>
+        <div class="theme-name">構造学級</div>
+        <div class="theme-count">10問</div>
+        <span class="theme-badge">上級</span>
+      </div>
+    </div>
+    <div class="storage-note">✓ 回答結果はブラウザに自動保存されます</div>
+    <div class="storage-note" style="margin-top:6px">このサイトはアフィリエイト広告（Amazonアソシエイト含む）を掲載しています。</div>
+  </div>
+
+  <div class="screen" id="quiz-screen">
+    <div class="q-meta">
+      <span class="q-num" id="q-num">問題 1 / 10</span>
+      <span class="q-theme-tag" id="q-theme-tag">基本バリュー指標</span>
+    </div>
+    <div class="question" id="q-text"></div>
+    <div class="q-hint" id="q-hint"></div>
+    <div class="choices" id="choices"></div>
+    <div class="explanation-area" id="explanation-area" style="display:none">
+      <div class="exp-summary" id="exp-summary"></div>
+      <div class="exp-toggle" id="exp-toggle" onclick="toggleDetail()">▼ 詳しく読む</div>
+      <div class="exp-detail" id="exp-detail"></div>
+      <div class="affiliate-hint">📚 <strong style="color:#c9a84c">関連書籍：</strong><span id="book-name"></span> <a href="#" id="book-link">→ Amazonで見る（準備中）</a></div>
+      <div class="next-btn" id="next-btn" onclick="nextQuestion()">次の問題へ →</div>
+    </div>
+  </div>
+
+  <div class="screen" id="result-screen">
+    <div class="result-hero">
+      <div class="score-ring">
+        <div class="score-num" id="score-num"></div>
+        <div class="score-label">正解</div>
+      </div>
+      <span class="rank-badge" id="rank-badge"></span>
+      <div class="result-msg" id="result-msg"></div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+    <div class="learned-list" id="learned-list"></div>
+    <div class="share-btn" onclick="shareResult()">Xでシェアする ↗</div>
+    <div class="home-btn" onclick="goHome()">テーマ選択に戻る</div>
+  </div>
+</div>
+
+<script>
+const THEMES = {
+  basic: {
+    name: '基本バリュー指標',
+    saveKey: 'basic',
+    questions: [
+      {q:"PERとは何を示す指標か？",hint:"Price Earnings Ratio の略称",choices:["株価が1株当たり利益の何倍か","株価が1株当たり純資産の何倍か","年間配当の株価に対する割合","売上高に対する利益の割合"],correct:0,short:"PER＝株価÷EPS。利益の何倍の値段がついているかを示す。",full:"日本株の市場平均は約15〜20倍。PER20倍なら現在の利益水準が20年分積み上がると株価に相当するという意味です。市場平均と比較して割高・割安を判断します。",word:"PER",book:"バフェットの財務諸表を読む力"},
+      {q:"PBRが1倍を下回るとき、何を意味するか？",hint:"Price Book-value Ratio — 帳簿価値との比較",choices:["株価が解散価値（純資産）を下回っている","株価が利益の水準に対して割高","配当利回りが市場平均より高い","負債が資産を上回っている"],correct:0,short:"PBR＝株価÷BPS。1倍割れは「解散価値より株価が安い」状態。",full:"理論上「今すぐ会社を解散して資産を分配すると株価より多く受け取れる」状態です。東証がPBR1倍割れ企業に改善要請を出したことで注目されました。",word:"PBR",book:"バリュー投資の教科書"},
+      {q:"配当利回りの計算式として正しいのはどれか？",hint:"年間受け取る配当の「株価に対する割合」",choices:["年間配当金 ÷ 株価 × 100","株価 ÷ 年間配当金 × 100","純利益 ÷ 発行済株式数 × 100","総資産 ÷ 自己資本 × 100"],correct:0,short:"配当利回り＝年間配当金÷株価×100（%）。",full:"株価が下がると利回りは上がり、株価が上がると利回りは下がります。日本株の平均は約2〜3%程度です。",word:"配当利回り",book:"世界一やさしい高配当株投資の教科書1年生"},
+      {q:"EPSとは何か？",hint:"Earnings Per Share — 1株当たりの○○",choices:["1株当たり純利益","1株当たり純資産","1株当たり配当金","1株当たり売上高"],correct:0,short:"EPS＝純利益÷発行済株式数。PERの分母になる指標。",full:"EPSが成長するほど企業価値が高まります。株式分割や自社株買いでも変動するため、継続的な推移確認が大切です。",word:"EPS",book:"財務3表一体理解法"},
+      {q:"時価総額の計算式はどれか？",hint:"市場が評価する会社全体の価値",choices:["株価 × 発行済株式数","純資産 × PBR","純利益 × PER","売上高 × 利益率"],correct:0,short:"時価総額＝株価×発行済株式数。市場が企業全体につける値段。",full:"スモールキャップ（小型株）とラージキャップ（大型株）の区分けにも使われます。PERやPBRはこの時価総額を利益・純資産と比較する指標です。",word:"時価総額",book:"株式投資の未来"},
+      {q:"自己資本比率が高い企業の特徴として最も適切なのはどれか？",hint:"「総資産のうち自己資本が占める割合」から読み取れること",choices:["財務的な安定性が高く、倒産リスクが低い","成長投資に積極的で高い利益成長が期待できる","配当利回りが市場平均より高い傾向がある","株価が純資産を大きく上回っている"],correct:0,short:"自己資本比率＝自己資本÷総資産×100。高いほど財務安定。",full:"借金に頼らない安定した財務体質を示します。バリュー投資家は50%以上を目安にする場合が多いです。",word:"自己資本比率",book:"バフェットの財務諸表を読む力"},
+      {q:"ROEを高める方法として正しいものはどれか？",hint:"ROE = 純利益 ÷ 自己資本",choices:["増資して自己資本を増やす","固定資産を増やして総資産を拡大する","自社株買いで自己資本を減らす","配当を増やして利益を社内留保する"],correct:2,short:"ROE＝純利益÷自己資本。自社株買いは分母を減らしROEを上げる。",full:"自社株買いは株主還元であると同時にROE改善効果があります。ただし本質的な改善は利益そのものを増やすことです。",word:"ROE",book:"バリュー投資の教科書"},
+      {q:"バリュー投資家がよく使うスクリーニング指標の組み合わせはどれか？",hint:"複数の指標を組み合わせて「安さ」を多角的に確認する",choices:["高PER＋高PBR＋低配当利回り","低PER＋低PBR＋高配当利回り","低時価総額＋高負債比率＋低自己資本比率","高ROE＋高売上成長率＋高PER"],correct:1,short:"低PER＋低PBR＋高配当利回りの組み合わせが基本。",full:"ただしこれらが低い理由（業績悪化？構造的衰退？）を必ず確認することが重要です。",word:"バリュースクリーニング",book:"バリュー投資の教科書"},
+      {q:"「益回り」は何を示すか？",hint:"PER20倍なら益回りは5%",choices:["株式の期待リターンとして解釈できる利回り","1年間の配当金を株価で割った値","純資産に対する利益の割合","営業利益の売上高に対する割合"],correct:0,short:"益回り＝EPS÷株価＝PERの逆数。株式の期待利回り。",full:"PER20倍なら益回りは5%です。10年国債利回り（現在約1.5%）と比較することで株式が割安か割高かを判断するツールになります。",word:"益回り",book:"株式投資の未来"},
+      {q:"複利と単利の違いとして正しいのはどれか？",hint:"長期投資で差が大きくなる「雪だるま効果」",choices:["単利は元本が毎年増えていく","複利は短期投資に向いている","単利の方が長期では有利になる","複利は利益を元本に加えて再投資する"],correct:3,short:"複利＝利益を再投資して雪だるま式に増やす仕組み。",full:"例えば年5%で100万円を20年運用すると、単利では200万円、複利では約265万円になります。長期になるほど差が広がるため、複利は長期投資の最大の武器と言われています。",word:"複利",book:"株式投資の未来"}
+    ]
+  },
+  structural: {
+    name: '構造学級',
+    saveKey: 'structural',
+    questions: [
+      {q:"Japan Structure Labの「三層構造」分析フレームワークとは何か？",hint:"構造・因果・心理の三層で市場を読む",choices:["構造（地形）・因果（外生ショック）・心理（誤読）の三層で現象を分解する分析手法","テクニカル・ファンダメンタル・センチメントの三要素で株価を予測する手法","マクロ・ミクロ・個別銘柄の三段階でポートフォリオを設計する手法","短期・中期・長期の三つの時間軸で売買タイミングを判断する手法"],correct:0,short:"三層構造＝構造（不変の地形）→因果（外生ショック）→心理（市場の誤読）。",full:"「構造」は変わりにくい骨格、「因果」はその構造を動かす外生ショック、「心理」は市場参加者の誤読パターンです。ニュースは波であり、構造という地形を読むことで波に踊らされない判断軸が手に入ります。",word:"三層構造",book:"マーケットの魔術師"},
+      {q:"円安圧力三重構造の「第一の柱」として正しいのはどれか？",hint:"為替レートを動かす最大の重力とは",choices:["日米実質金利差（名目金利からインフレ率を引いた差）","日米の名目政策金利の差","日本の経常収支の赤字幅","米国の財政赤字の拡大"],correct:0,short:"第一の柱＝日米実質金利差。名目金利ではなく実質金利の差が為替の重力。",full:"実質金利＝名目金利－インフレ率。日本の政策金利が上がっても、インフレ率との差が縮まらなければ実質金利はマイナス圏のままです。実質金利が高い国の通貨に資金が集まる構造は変わらず、円安圧力が継続します。",word:"円安・第一の柱",book:"マーケットの魔術師"},
+      {q:"円安圧力三重構造の「第二の柱」として正しいのはどれか？",hint:"日本はエネルギーの約9割を輸入に依存している",choices:["米国の財政拡張による長期金利の高止まり","インバウンド需要の低迷による観光収支の悪化","エネルギー赤字の構造化（輸入エネルギー代金の慢性的な円売りフロー）","日本企業の海外M&Aによる資本流出"],correct:2,short:"第二の柱＝エネルギー赤字。エネルギー輸入のたびに円売り・ドル買いが発生。",full:"中東情勢の不安定化によるエネルギー価格上昇は、日本の貿易赤字を直撃します。サプライチェーン再編は不可逆的に進んでおり、エネルギー輸入依存度の高い日本には慢性的な円売り圧力として固定化しつつあります。",word:"円安・第二の柱",book:"マーケットの魔術師"},
+      {q:"円安圧力三重構造の「第三の柱」として正しいのはどれか？",hint:"一般メディアではほとんど報道されない構造的円安要因",choices:["外国人観光客の減少による旅行収支の悪化","日本の少子高齢化による国内消費の縮小","日本企業の研究開発投資不足による競争力低下","デジタル赤字の拡大（クラウド・広告・コンテンツへの支払いが年間数兆円規模で海外流出）"],correct:3,short:"第三の柱＝デジタル赤字。AWS・Google・Netflixへの支払いが構造的な円売りフロー。",full:"クラウド・デジタル広告・動画配信への支払いは年間数兆円規模で海外企業に流出し、そのほぼすべてが円売り・ドル買いのフローになっています。デジタル化が加速するほど拡大する不可逆的な構造です。",word:"円安・第三の柱",book:"マーケットの魔術師"},
+      {q:"「為替介入で円安は止まる」という認識について、三層構造の観点から正しい評価はどれか？",hint:"介入は「波」か「地形」か",choices:["介入は急激な変動のスピードを調整するバッファであり、構造的な円売り圧力を反転させる力はない","介入は実質金利差を縮小させるため、円安の根本原因を解消できる","介入は外国人投資家の心理を変え、円買いフローを恒久的に生み出す","介入は貿易赤字を直接改善するため、エネルギー赤字の構造に作用する"],correct:0,short:"介入＝波のスピード調整。構造という地形そのものは変えられない。",full:"為替介入は急激な変動が経済に与えるダメージを緩和する意味があります。しかし日米実質金利差・エネルギー赤字・デジタル赤字という三重の構造的円売りフローを反転させる力はありません。「介入＝円安終了」という読みは波と地形を混同した誤読です。",word:"介入の限界",book:"マーケットの魔術師"},
+      {q:"VIXと日経VIの違いとして正しいのはどれか？",hint:"対象指数と水準の基準が異なる",choices:["VIXはS&P500を対象とし基準値が約20、日経VIは日経225を対象とし基準値が約25で日本市場特有の構造を反映する","VIXは日本市場、日経VIは米国市場の恐怖を測る指数","VIXは実現ボラティリティ、日経VIは予想ボラティリティを示す","VIXは週次、日経VIは月次で更新される"],correct:0,short:"VIX≒20基準、日経VI≒25基準。対象市場が異なり水準の読み方も別。",full:"日経VIはVIXより水準が高めで推移する傾向があります。これは日本市場固有の流動性構造や投資家層の違いを反映しています。そのためVIXと同じ数値基準で日経VIを判断することは誤りで、それぞれ独立した基準で評価する必要があります。",word:"VIX vs 日経VI",book:"マーケットの魔術師"},
+      {q:"シナリオ崩壊とはどのような状態か？",hint:"ポジション継続の根拠が失われたとき",choices:["株価が購入時より一定割合（例：10%）下落した状態","保有根拠として想定していた構造・因果の前提が崩れ、ポジションを継続する論理的根拠がなくなった状態","時価総額が簿価純資産を下回りPBRが1倍割れになった状態","業績予想が市場コンセンサスを大幅に下回った状態"],correct:1,short:"シナリオ崩壊＝保有根拠の前提が崩れた状態。損益ではなく論理で判断する。",full:"「株価が下がったから売る」のではなく、「保有理由として想定していた構造が変化した」ときが売り時です。損益ではなくシナリオの整合性で判断することで、感情的な売買を排除できます。",word:"シナリオ崩壊",book:"バリュー投資の教科書"},
+      {q:"GPR（地政学リスク指数）が急上昇したとき、市場への影響として最も構造的に正しいのはどれか？",hint:"地政学リスクは原油・金・リスク資産に連鎖する",choices:["原油価格上昇→エネルギー輸入国の貿易赤字拡大→円安圧力強化という因果連鎖が作動する","株式市場が一時的に下落するが、1週間以内に必ず回復する","金価格が下落し、安全資産への資金逃避が起きる","長期金利が低下し、グロース株が買われる"],correct:0,short:"GPR上昇→原油高→エネルギー赤字拡大→円安圧力という因果連鎖。",full:"GPRはダリオ・カルダラとマッテオ・イアコビエッロが開発した地政学リスクの定量指標です。中東情勢の悪化はエネルギー価格を押し上げ、エネルギー輸入依存度の高い日本には円売り圧力として波及します。地政学リスクは「一時的なノイズ」ではなく構造を動かす外生ショックとして読む必要があります。",word:"GPR",book:"マーケットの魔術師"},
+      {q:"Brent原油とWTI原油のスプレッド（価格差）が拡大するとき、何を示唆するか？",hint:"日本の原油輸入の大半は中東産（Brent連動）",choices:["中東の地政学リスクが高まり、日本のエネルギー輸入コストが上昇する圧力がかかっている","米国のシェールオイル増産によりWTIが割高になっている","世界的な景気後退により原油需要が低下している","円高が進み、円建て輸入コストが低下している"],correct:0,short:"Brent-WTIスプレッド拡大＝中東リスクの高まり。日本のエネルギーコスト上昇圧力。",full:"日本はエネルギー輸入の大半を中東に依存しており、Brent価格と連動します。Brent-WTIスプレッドは中東の地政学リスクを反映する指標として機能します。スプレッドが拡大するほど、日本のエネルギー赤字が拡大しやすい構造になります。",word:"Brent-WTIスプレッド",book:"マーケットの魔術師"},
+      {q:"PER拡張とEPS成長を分離して株価上昇を分析する意義はどれか？",hint:"株価＝EPS×PER。どちらが上昇を牽引しているかで性質が変わる",choices:["PERが高いほど割安で、EPSが高いほど割高であることを示すため","配当方針の変更がPERとEPSのどちらに影響するかを判別するため","PER拡張（期待値の変化）は剥落リスクがあり、EPS成長（実力の変化）は持続性が高いため、上昇の質を判断できる","株価上昇の速度を計算するために二つの要素を分けて管理する"],correct:2,short:"PER拡張＝期待先行・剥落リスクあり。EPS成長＝実力の向上・持続性が高い。",full:"利上げ直後に株価が上昇する場合、多くはPER拡張（業績改善への期待）が先行します。しかしEPSの実際の改善は1〜2年後になるため、期待が実態を上回っている間はPER剥落リスクが存在します。上昇の質を見極める重要な視点です。",word:"PER拡張とEPS成長",book:"バリュー投資の教科書"}
+    ]
+  },
+  market: {
+    name: '市場構造',
+    saveKey: 'market',
+    questions: [
+      {q:"需給バランスにおいて「買い圧力が強い」とき、株価はどう動くか？",hint:"市場は買いたい人と売りたい人の綱引き",choices:["買い注文が売り注文を上回り、株価は上昇する","売り注文が増加し、株価は下落する","取引量が減少し、株価は横ばいになる","外国人投資家が売り越しに転じる"],correct:0,short:"買い圧力＞売り圧力のとき株価は上昇。需給が価格を決める。",full:"ファンダメンタルズが良くても売り圧力が強ければ株価は下がります。逆に業績が悪くても需給が引き締まれば上がる。短期では需給、長期ではファンダメンタルズが支配する構造です。",word:"需給バランス",book:"マーケットの魔術師"},
+      {q:"市場の「流動性（Liquidity）」が低い状態として正しいのはどれか？",hint:"売りたいときにすぐ売れるか、買いたいときにすぐ買えるか",choices:["取引量が多く、スプレッドが狭い","売買が成立しにくく、大口注文で価格が大きく動く","株価が安定して推移している","機関投資家の参加者が多い"],correct:1,short:"流動性低＝売買が薄く、少量の注文でも価格が動きやすい状態。",full:"小型株や新興国市場は流動性が低い傾向があります。流動性が低い銘柄は急落時に売れなくなるリスクがあるため、ポジションサイズの管理が特に重要です。",word:"流動性",book:"マーケットの魔術師"},
+      {q:"ボラティリティが高い状態を最も正確に説明しているのはどれか？",hint:"価格の「振れ幅」の大きさ",choices:["株価の上下動が激しく、短期間で大きく変動する","株価が継続的に上昇している","取引量が平均より多い","外国人投資家の売買が活発になっている"],correct:0,short:"ボラティリティ＝価格変動の大きさ。高いほどリスクも機会も大きい。",full:"ボラティリティ自体は方向性を示さず、上下どちらにも動きやすい状態を指します。オプション価格はボラティリティが高いほど高くなり、VIX指数はS&P500の予想ボラティリティを数値化したものです。",word:"ボラティリティ",book:"マーケットの魔術師"},
+      {q:"VIX指数が急上昇するとき、市場は何を示しているか？",hint:"「恐怖指数」とも呼ばれる",choices:["景気が回復し、リスク選好が高まっている","長期金利が低下し、債券が買われている","投資家の不安や恐怖が高まり、相場が不安定になっている","大型株から小型株への資金移動が起きている"],correct:2,short:"VIX急上昇＝市場の恐怖が高まっているサイン。通常は株安と連動。",full:"VIXは20以下が「平静」、30超が「警戒」、40超が「パニック」の目安とされます。歴史的にVIXが極端に高い水準は、逆張りの買い場になることが多いとされています。",word:"VIX指数",book:"マーケットの魔術師"},
+      {q:"裁定取引（アービトラージ）の説明として正しいのはどれか？",hint:"同じ価値のものが異なる価格で取引されるときに生じる機会",choices:["同一または同等の資産の価格差を利用して、リスクなく利益を得る取引","将来の価格上昇を見込んで先物を買い建てる取引","信用取引を使って空売りと現物買いを組み合わせる戦略","複数の銘柄に分散して市場平均を上回ることを目指す戦略"],correct:0,short:"裁定取引＝価格差を利用した理論上リスクゼロの取引。",full:"現物と先物の価格差（ベーシス）を利用した裁定や、上場投資信託（ETF）の純資産価値との乖離を使った裁定が代表例です。裁定取引が活発に行われることで市場の価格効率性が高まります。",word:"裁定取引",book:"マーケットの魔術師"},
+      {q:"空売り（ショート）の仕組みとして正しいのはどれか？",hint:"持っていない株を先に売る",choices:["株を借りて売り、後で安く買い戻すことで利益を得る","信用取引で株を担保にして資金を借りる","ETFを使って市場全体に投資する","オプションを使って下落リスクをヘッジする"],correct:0,short:"空売り＝借りた株を売り→下落後に買い戻して返却。下落で利益。",full:"空売りが多い銘柄は「売り残」が積み上がり、株価が上昇したときに損失を抑えようとする買い戻し（ショートカバー）が集中して急騰する「踏み上げ」が起きることがあります。",word:"空売り",book:"マーケットの魔術師"},
+      {q:"信用倍率（貸借倍率）が低下するとき、何を示唆するか？",hint:"信用買い残÷信用売り残の値",choices:["個人投資家の買い意欲が高まっている","機関投資家が長期保有に転じている","配当権利落ち前の特殊需要が発生している","空売りが増加しており、売り圧力が強まっている"],correct:3,short:"信用倍率低下＝売り残増加。売り圧力が強まっているサイン。",full:"信用倍率が1倍を大きく下回ると空売りが多い状態で、株価回復時の踏み上げ期待が高まります。逆に高倍率（買い残過多）は将来の売り圧力が蓄積している状態です。",word:"信用倍率",book:"マーケットの魔術師"},
+      {q:"NT倍率（日経平均÷TOPIX）が上昇するとき、何が起きているか？",hint:"日経平均はTOPIXより値嵩株・ハイテク株の影響を受けやすい",choices:["値嵩株・ハイテク株が相対的に強く、日経平均がTOPIXを上回って上昇","内需株・銀行株が買われ、TOPIX優位の展開","外国人投資家が日本株全体を均等に買い越している","円高が進み、輸出株が売られている"],correct:0,short:"NT倍率上昇＝日経優位。値嵩・ハイテク株主導の相場。",full:"NT倍率はトレンドが続きやすく、転換点では逆の動きが出ます。銀行・素材など内需・バリュー株が買われるときはTOPIX優位でNT倍率が低下します。相場の性質を読む指標として活用できます。",word:"NT倍率",book:"マーケットの魔術師"},
+      {q:"外国人投資家が「売り越し」に転じたとき、日本株市場への影響として最も適切なのはどれか？",hint:"東証の売買代金の約6〜7割を外国人が占める",choices:["売り圧力が強まり、特に大型株・輸出株に下落圧力がかかりやすい","個人投資家の買いが増加し、中小型株が上昇しやすい","円安が進み、輸入企業の収益が悪化する","長期金利が上昇し、債券市場に資金が流入する"],correct:0,short:"外国人売り越し＝大型株中心に売り圧力。市場全体が軟調になりやすい。",full:"外国人投資家は日本株売買の主要プレーヤーです。売り越しが続く局面では、個人や国内機関の買いがそれを吸収できるかが焦点になります。週次の投資部門別売買動向は市場の需給を読む重要な指標です。",word:"外国人動向",book:"マーケットの魔術師"},
+      {q:"セクターローテーションとは何か？",hint:"景気サイクルと資金の移動",choices:["複数のセクターに分散投資してリスクを低減する手法","景気局面に応じて資金が有利なセクターへ移動する現象","高配当セクターに集中投資してインカムを最大化する戦略","株式から債券へ資産クラスをシフトすること"],correct:1,short:"セクターローテーション＝景気サイクルに連動した資金の業種間移動。",full:"景気回復初期は素材・金融、拡張期はIT・一般消費財、後退局面はディフェンシブ（食品・医薬品・公益）に資金が移りやすいとされます。ただしこの法則は常に成立するわけではなく、金融政策や地政学リスクで変化します。",word:"セクターローテーション",book:"株式投資の未来"}
+    ]
+  },
+  financial: {
+    name: '財務分析',
+    saveKey: 'financial',
+    questions: [
+      {q:"ROA（総資産利益率）の計算式として正しいのはどれか？",hint:"Return On Assets — 資産全体をどれだけ効率よく使って利益を出しているか",choices:["純利益 ÷ 総資産 × 100","純利益 ÷ 自己資本 × 100","営業利益 ÷ 売上高 × 100","純資産 ÷ 総資産 × 100"],correct:0,short:"ROA＝純利益÷総資産×100。資産効率を測る指標。",full:"ROEとの違いは分母が「自己資本」か「総資産」か。ROAが高い企業は借入に頼らず資産を効率よく活用しています。製造業では5%以上が一つの目安です。",word:"ROA",book:"バフェットの財務諸表を読む力"},
+      {q:"営業利益率を正しく説明しているのはどれか？",hint:"本業の稼ぐ力を示す収益性指標",choices:["純利益 ÷ 売上高 × 100","営業利益 ÷ 売上高 × 100","経常利益 ÷ 総資産 × 100","売上総利益 ÷ 営業利益 × 100"],correct:1,short:"営業利益率＝営業利益÷売上高×100。本業の収益性を示す。",full:"売上から原価と販管費を引いた後の利益率です。金融収益や特別損益を含まないため、事業そのものの競争力を純粋に測れます。業種によって水準が大きく異なります。",word:"営業利益率",book:"財務3表一体理解法"},
+      {q:"フリーキャッシュフロー（FCF）の計算式はどれか？",hint:"企業が自由に使えるキャッシュの量",choices:["営業CF － 投資CF（設備投資）","純利益 ＋ 減価償却費","営業利益 ＋ 減価償却費 － 税金","経常利益 － 設備投資 ＋ 運転資本"],correct:0,short:"FCF＝営業CF－設備投資。事業が生み出す真の現金創出力。",full:"FCFがプラスであれば、借入返済・配当・自社株買い・M&Aを自力で賄えます。会計上の利益は操作できますが、キャッシュは嘘をつかないためバフェットも重視した指標です。",word:"FCF",book:"バリュー投資の教科書"},
+      {q:"流動比率が100%を下回る場合、何を意味するか？",hint:"1年以内に返済すべき負債と、1年以内に換金できる資産の比較",choices:["自己資本が総資産に占める割合が低い","売上債権の回収が遅れている","短期の返済義務が流動資産を上回り、資金繰りが逼迫しやすい","長期借入金が過大で財務リスクが高い"],correct:2,short:"流動比率＝流動資産÷流動負債×100。100%割れは短期資金不足のサイン。",full:"一般に120〜150%以上が健全とされます。100%割れは「来年返すお金が手元にない」状態で、銀行借入や資産売却で対応しなければなりません。",word:"流動比率",book:"バフェットの財務諸表を読む力"},
+      {q:"有利子負債倍率（ネットDEレシオ）の説明として正しいのはどれか？",hint:"借金の多さを自己資本との比較で測る",choices:["有利子負債から現預金を引いた純負債を自己資本で割った値","純利益に対する有利子負債の倍率","有利子負債を総資産で割った割合","営業利益で有利子負債を何年で返せるかを示す値"],correct:0,short:"ネットDEレシオ＝（有利子負債－現預金）÷自己資本。実質的な借金の重さ。",full:"現預金を差し引くのは「今すぐ返せる分」を除くためです。1倍以下が健全の目安とされますが、キャッシュフローが安定している業種（インフラ・不動産等）では高くなる傾向があります。",word:"ネットDEレシオ",book:"バリュー投資の教科書"},
+      {q:"EBITDAを最も正確に説明しているのはどれか？",hint:"税・利子・償却の影響を除いた事業の稼ぐ力",choices:["売上から原材料費だけを引いた利益","純利益に特別損失を加え戻した利益","営業外収益を含む経常的な利益","利払い・税・減価償却前の利益"],correct:3,short:"EBITDA＝営業利益＋減価償却費。国際比較や企業価値算定に使われる。",full:"国や会計基準が異なると税率・償却方法が違うため、それらを除いた事業キャッシュ創出力を比較する際に使います。EV/EBITDA倍率はM&Aのバリュエーションでよく使われます。",word:"EBITDA",book:"バリュー投資の教科書"},
+      {q:"売上総利益率（粗利率）が高い企業の特徴として適切なのはどれか？",hint:"売上から原価だけを引いた段階の利益率",choices:["製品・サービスの付加価値が高く、価格競争に強い","販売費・一般管理費の削減が徹底されている","設備投資が少なくキャッシュが豊富","負債が少なく財務体質が安定している"],correct:0,short:"粗利率＝売上総利益÷売上高×100。ビジネスモデルの強さを示す。",full:"粗利率が高いビジネスは価格支配力があり、競合が参入しにくいことを意味します。ソフトウェア業は70〜80%、製造業は20〜30%程度と業種差が大きい指標です。",word:"粗利率",book:"バフェットの財務諸表を読む力"},
+      {q:"棚卸資産回転率が低下したとき、何を示唆するか？",hint:"在庫を売り切るスピードの指標",choices:["原材料の仕入れコストが上昇している","在庫が滞留しており、売れ残りや陳腐化のリスクがある","売上債権の回収が遅延している","設備の稼働率が低下している"],correct:1,short:"棚卸資産回転率＝売上高÷棚卸資産。低いほど在庫が動いていない。",full:"小売・製造業では重要な指標です。在庫が増えるとキャッシュが固定され、陳腐化リスクも高まります。季節性の高い業種では時期による変動も考慮が必要です。",word:"棚卸資産回転率",book:"財務3表一体理解法"},
+      {q:"インタレストカバレッジレシオ（ICR）が1倍を下回ると何を意味するか？",hint:"利息の支払い能力を測る指標",choices:["営業利益で支払利息を賄えず、財務的に危険な状態","自己資本が負債を下回っている","配当を支払う余裕がない","流動資産が流動負債を下回っている"],correct:0,short:"ICR＝営業利益÷支払利息。1倍割れは本業で利息も払えない状態。",full:"ICRが1倍を割ると、本業の稼ぎで利息も払えないことを意味します。3倍以上が一般的な健全水準とされ、景気悪化時に備えてバッファーが必要です。",word:"ICR",book:"バリュー投資の教科書"},
+      {q:"のれん（Goodwill）とは何か？",hint:"M&Aの際に生じる無形の超過価値",choices:["自社ブランドの市場評価額","長期にわたる顧客との取引関係の価値","買収価格が被買収企業の純資産を上回った差額","特許・商標などの知的財産の帳簿価額"],correct:2,short:"のれん＝買収額－純資産。将来の超過収益力への期待値。",full:"のれんは毎年減損テストを行い、期待した収益が見込めなければ減損損失を計上します。大型M&Aを行った企業では、のれんの規模と減損リスクを必ず確認することが重要です。",word:"のれん",book:"バフェットの財務諸表を読む力"}
+    ]
+  }
+};
+
+let currentTheme = 'basic';
+let cur = 0, score = 0, answered = false, results = [];
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+function startQuiz(themeKey){
+  currentTheme = themeKey;
+  cur = 0; score = 0; answered = false; results = [];
+  show('quiz-screen');
+  document.getElementById('q-theme-tag').textContent = THEMES[themeKey].name;
+  render();
+}
+
+let shuffledMap = []; // シャッフル後の表示インデックス → 元のchoicesインデックス
+
+function shuffleArray(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function render(){
+  const qs = THEMES[currentTheme].questions;
+  const q = qs[cur];
+  document.getElementById('q-num').textContent = '問題 ' + (cur+1) + ' / ' + qs.length;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-hint').textContent = q.hint;
+  document.getElementById('prog').style.width = (cur/qs.length*100) + '%';
+  document.getElementById('explanation-area').style.display = 'none';
+  answered = false;
+  shuffledMap = shuffleArray(q.choices.map(function(_, i){ return i; }));
+  const c = document.getElementById('choices');
+  c.innerHTML = '';
+  shuffledMap.forEach(function(origIdx, displayIdx){
+    const d = document.createElement('div');
+    d.className = 'choice';
+    d.textContent = 'ABCD'[displayIdx] + '. ' + q.choices[origIdx];
+    d.onclick = function(){ pick(displayIdx); };
+    c.appendChild(d);
+  });
+}
+
+function pick(displayIdx){
+  if(answered) return;
+  answered = true;
+  const q = THEMES[currentTheme].questions[cur];
+  const correctDisplayIdx = shuffledMap.indexOf(q.correct);
+  document.querySelectorAll('.choice').forEach(function(d, i){
+    d.classList.add('locked');
+    if(i === correctDisplayIdx) d.classList.add('correct');
+    else if(i === displayIdx) d.classList.add('wrong');
+  });
+  const isCorrect = displayIdx === correctDisplayIdx;
+  if(isCorrect) score++;
+  results.push({word:q.word, desc:q.short, ok:isCorrect, chosen:q.choices[shuffledMap[displayIdx]], correctAns:q.choices[q.correct]});
+  document.getElementById('explanation-area').style.display = 'block';
+  document.getElementById('exp-summary').innerHTML = '<strong>' + (isCorrect ? '✓ 正解！' : '✗ 不正解') + '</strong>　' + q.short;
+  document.getElementById('exp-detail').textContent = q.full;
+  document.getElementById('exp-detail').classList.remove('open');
+  document.getElementById('exp-toggle').textContent = '▼ 詳しく読む';
+  document.getElementById('book-name').textContent = q.book;
+  const qs = THEMES[currentTheme].questions;
+  document.getElementById('next-btn').textContent = cur < qs.length-1 ? '次の問題へ →' : '結果を見る →';
+}
+
+function toggleDetail(){
+  const d = document.getElementById('exp-detail');
+  const t = document.getElementById('exp-toggle');
+  d.classList.toggle('open');
+  t.textContent = d.classList.contains('open') ? '▲ 閉じる' : '▼ 詳しく読む';
+}
+
+function nextQuestion(){
+  cur++;
+  const qs = THEMES[currentTheme].questions;
+  if(cur >= qs.length) showResult();
+  else render();
+}
+
+function showResult(){
+  show('result-screen');
+  document.getElementById('prog').style.width = '100%';
+  const qs = THEMES[currentTheme].questions;
+  document.getElementById('score-num').textContent = score + '/' + qs.length;
+  const p = score / qs.length;
+  const b = document.getElementById('rank-badge');
+  if(p >= 0.9){
+    b.className = 'rank-badge good'; b.textContent = '優秀';
+    document.getElementById('result-msg').textContent = THEMES[currentTheme].name + 'をほぼ完全に理解しています';
+    document.getElementById('result-sub').textContent = '次のテーマに挑戦してみてください';
+  } else if(p >= 0.6){
+    b.className = 'rank-badge avg'; b.textContent = '合格';
+    document.getElementById('result-msg').textContent = '基礎は押さえられています';
+    document.getElementById('result-sub').textContent = '間違えた用語を復習してから次へ進みましょう';
+  } else {
+    b.className = 'rank-badge low'; b.textContent = '要復習';
+    document.getElementById('result-msg').textContent = '焦らず基礎から固めましょう';
+    document.getElementById('result-sub').textContent = '同じテーマを繰り返すと定着が早くなります';
+  }
+  const ll = document.getElementById('learned-list');
+  ll.innerHTML = '<div style="font-size:11px;color:#555;margin-bottom:8px">問題の振り返り</div>';
+  results.forEach(function(r){
+    const d = document.createElement('div');
+    d.className = 'learned-item ' + (r.ok ? 'ok' : 'ng');
+    let answerLine = r.ok
+      ? '<div class="learned-answer">正解：<span>' + r.correctAns + '</span></div>'
+      : '<div class="learned-answer">あなたの回答：' + r.chosen + '　正解：<span>' + r.correctAns + '</span></div>';
+    d.innerHTML =
+      '<div class="learned-item-top">' +
+        '<span class="learned-mark">' + (r.ok ? '✓' : '✗') + '</span>' +
+        '<span class="learned-word">' + r.word + '</span>' +
+      '</div>' +
+      answerLine +
+      '<div class="learned-desc">' + r.desc + '</div>';
+    ll.appendChild(d);
+  });
+  try{
+    const s = JSON.parse(localStorage.getItem('jsl_quiz') || '{}');
+    s[THEMES[currentTheme].saveKey] = {score:score, date:new Date().toLocaleDateString('ja-JP')};
+    localStorage.setItem('jsl_quiz', JSON.stringify(s));
+  } catch(e){}
+}
+
+function shareResult(){
+  const qs = THEMES[currentTheme].questions;
+  const t = '【投資用語マスター】' + THEMES[currentTheme].name + '\n正解率 ' + Math.round(score/qs.length*100) + '%（' + score + '/' + qs.length + '問）\n\n#JapanStructureLab #投資用語マスター\nhttps://bespoke-frangipane-872317.netlify.app';
+  window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(t), '_blank');
+}
+
+function goHome(){show('home-screen');document.getElementById('prog').style.width='0%';}
+</script>
+</body>
+</html>
